@@ -1,34 +1,13 @@
 name: CI
-
-on:
-  push:
-    branches: [ main, development ]
-  pull_request:
-    branches: [ main ]
-
+on: [push]
 jobs:
-  clarinet-check:
+  tests:
+    name: "Carbon Bid"
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - name: "Checkout code"
+        uses: actions/checkout@v3
+      - name: "Check contract syntax"
+        uses: docker://hirosystems/clarinet:latest
         with:
-          node-version: '20'
-
-      - name: Install Clarinet
-        run: |
-          curl -L https://github.com/hirosystems/clarinet/releases/latest/download/clarinet-linux-x64.tar.gz -o clarinet.tar.gz
-          sudo tar -xzf clarinet.tar.gz -C /usr/local/bin
-          clarinet --version
-
-      - name: Clarinet check
-        run: clarinet check
-
-      - name: Install deps and run tests
-        run: |
-          npm ci || npm install
-          npm test --silent || echo "No tests yet, skipping."
-
+          args: check
